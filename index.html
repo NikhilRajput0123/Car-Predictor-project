@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>🚗 Car Price Predictor</h2>
+        
+        <form action="/predict" method="POST">
+            
+            <label for="car_name">Car Model:</label>
+            <input list="car-models-list" id="car_name" name="car_name" placeholder="Search or select model..." value="{{ selected_model }}" required>
+            
+            <datalist id="car-models-list">
+                {% for model in car_models %}
+                    <option value="{{ model }}"></option>
+                {% endfor %}
+            </datalist>
+            
+            <label for="company">Company Name:</label>
+            <select id="company" name="company" required>
+                <option value="">-- Select Company --</option>
+                {% for company in companies %}
+                    <option value="{{ company }}" {% if company == selected_company %}selected{% endif %}>{{ company }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="model_year">Model Year:</label>
+            <input type="number" id="model_year" name="model_year" placeholder="E.g., 2018" value="{{ selected_year }}" required>
+
+            <label for="kms_driven">KMs Driven:</label>
+            <input type="number" id="kms_driven" name="kms_driven" placeholder="E.g., 40000" value="{{ selected_kms }}" required>
+
+            <label for="fuel_type">Fuel Type:</label>
+            <select id="fuel_type" name="fuel_type" required>
+                <option value="">-- Select Fuel Type --</option>
+                {% for fuel in fuel_types %}
+                    <option value="{{ fuel }}" {% if fuel == selected_fuel %}selected{% endif %}>{{ fuel }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="button-group">
+                <button type="submit">Predict Price</button>
+                <a href="/" class="btn-new">New Prediction</a>
+            </div>
+
+        </form>
+
+        <div class="result">
+            <h3>{{ prediction_text }}</h3>
+        </div>
+
+    </div>
+
+</body>
+</html>
